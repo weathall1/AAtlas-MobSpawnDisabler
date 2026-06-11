@@ -1,0 +1,13 @@
+# lang/en_US.yml
+command:
+  no_permission: "&cYou do not have permission to use this command."
+  player_only: "&cThis command can only be used by players."
+  usage: "&cUsage: /antimobs [menu|admin|reload] (or just /am for quick toggle)"
+  reload_success: "&aConfiguration reloaded successfully."
+toggle.on: "&aMob spawning near you is now DISABLED."
+toggle.off: "&cMob spawning near you is now ENABLED."
+gui:
+  player_title: "&8AntiMobs Status"
+  admin_title: "&cAdmin: Blocked Mobs"
+  status_label: "&eCurrent Status:"
+  click_to_toggle: "&bClick to toggle"

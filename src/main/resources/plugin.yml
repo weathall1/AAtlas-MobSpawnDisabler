@@ -1,0 +1,21 @@
+name: AAtlas-MobSpawnDisabler
+version: 1.1.0
+main: com.aatlas.antimobs.AntiMobs
+api-version: '1.21'
+author: weathall1
+description: Allows players to toggle a personal zone where mobs are blocked from spawning.
+website: https://github.com/weathall1/xAntiMobs
+commands:
+  antimobs:
+    description: Main command for AATLAS MobSpawnDisabler
+    aliases: [am]
+permissions:
+  antimobs.use:
+    description: Allow using /antimobs
+    default: true
+  antimobs.admin:
+    description: Access to admin menu
+    default: op
+  antimobs.reload:
+    description: Reload the plugin
+    default: op

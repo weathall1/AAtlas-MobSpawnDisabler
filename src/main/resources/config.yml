@@ -1,0 +1,111 @@
+# ======================================================
+#                   xAntiMobs Configuration
+# ======================================================
+# Version: 1.1.0-RELEASE
+# Author: weathall1
+# ======================================================
+
+# [Language Settings]
+# The language file to load from 'plugins/xAntiMobs/lang/'.
+# Options: "en_US" (Default). Ensure the corresponding .yml file exists.
+language: "en_US"
+
+# [Command Customization]
+# Register multiple command aliases for player convenience.
+# Changes require a full server restart to register with the CommandMap.
+aliases:
+  - antimobs
+  - am
+
+# [Plugin Metrics]
+# Collect anonymous usage data via bStats (https://bstats.org/).
+# Helps the author understand how many servers use this plugin.
+bstats: true
+
+# [Core Logic Settings]
+# radius: The protection distance (in blocks) around a player.
+# NOTE: High radius values (e.g., > 500) might slightly impact performance in dense servers.
+radius: 100
+
+# [User Interface]
+# message-type: Where the toggle notification appears.
+#   - "CHAT": Standard chat message.
+#   - "ACTION_BAR": Display above the hotbar (Modern, less intrusive).
+message-type: "ACTION_BAR"
+
+# [Spawn Filtering]
+# ignored-spawn-reasons: List of reasons for spawning that the plugin will IGNORE.
+# Common Reasons:
+#   - SPAWNER: Mobs from monster spawners (Recommended to ignore to keep farms working).
+#   - SPAWNER_EGG: Mobs from spawn eggs used by players.
+#   - CUSTOM: Mobs spawned by other plugins.
+#   - BEEHIVE, BREEDING, DISPENSE_EGG, EGG, RAID, SLIME_SPLIT, etc.
+#   - TRIAL_SPAWNER: Mobs from 1.21 trial spawners.
+ignored-spawn-reasons:
+  - SPAWNER
+  - SPAWNER_EGG
+  - TRIAL_SPAWNER
+
+# [World Management]
+# List worlds where the protection zone is COMPLETELY DISABLED.
+# (Case-sensitive world names)
+disabled_worlds:
+  - "example_world"
+
+# [Mob Blacklist]
+# Only mob types listed here will be blocked when a player's protection is ON.
+# Format: Use official Bukkit EntityType names (lowercase is fine).
+blocked-mobs:
+  # Hostile Mobs
+  - zombie
+  - skeleton
+  - creeper
+  - spider
+  - cave_spider
+  - enderman
+  - witch
+  - phantom
+  - slime
+  - magma_cube
+  - silverfish
+  - endermite
+  - ghast
+  - blaze
+  - shulker
+  - hoglin
+  - piglin
+  - piglin_brute
+  - zoglin
+  - drowned
+  - husk
+  - stray
+  - guardian
+  - elder_guardian
+  - ravager
+  - pillager
+  - vindicator
+  - evoker
+  - vex
+  - warden
+  - breeze
+  - bogged
+  # Other potentially unwanted mobs
+  - nautilus
+  - zombie_nautilus
+
+# [Storage Management]
+# storage-type: Choose where to save player toggle states.
+#   - "yaml": Simple file-based storage (Best for small servers).
+#   - "sqlite": Lightweight local database (Recommended for performance).
+#   - "mysql": External database (Required for multi-server/BungeeCord setups).
+storage-type: "sqlite"
+
+# MySQL connection details (Only used if storage-type is "mysql")
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "minecraft"
+  username: "root"
+  password: ""
+  table_prefix: "antimobs_"
+  use_ssl: false
