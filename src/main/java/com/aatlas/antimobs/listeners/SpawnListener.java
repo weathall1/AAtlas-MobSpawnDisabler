@@ -36,7 +36,7 @@ public class SpawnListener implements Listener {
 
         if (plugin.getBlockedEntityTypes() == null || !plugin.getBlockedEntityTypes().contains(event.getEntityType())) return;
 
-        if (plugin.getDisabledWorlds().contains(event.getLocation().getWorld().getName())) return;
+        if (plugin.isDisabledWorld(event.getLocation().getWorld().getName())) return;
 
         double radiusSquared = plugin.getConfigManager().getRadiusSquared();
 

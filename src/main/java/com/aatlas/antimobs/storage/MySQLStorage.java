@@ -66,11 +66,12 @@ public class MySQLStorage extends Storage {
                          "CREATE TABLE IF NOT EXISTS " + table + " (" +
                          "uuid VARCHAR(36) PRIMARY KEY, " +
                          "enabled TINYINT(1) NOT NULL);")) {
-                stmt.execute();
+                stmt.executeUpdate();
             }
             plugin.getLogger().info("Successfully connected to MySQL database using HikariCP.");
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to initialize MySQL HikariCP: " + e.getMessage());
+            throw new RuntimeException("Failed to initialize MySQL HikariCP", e);
         }
     }
 
@@ -85,6 +86,7 @@ public class MySQLStorage extends Storage {
             stmt.executeUpdate();
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to save player state to MySQL: " + e.getMessage());
+            throw new RuntimeException("Failed to save player state to MySQL", e);
         }
     }
 
@@ -101,6 +103,7 @@ public class MySQLStorage extends Storage {
             }
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to load player state from MySQL: " + e.getMessage());
+            throw new RuntimeException("Failed to load player state from MySQL", e);
         }
         return false;
     }

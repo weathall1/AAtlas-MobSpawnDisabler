@@ -131,6 +131,10 @@ public class AntiMobs extends JavaPlugin {
     }
 
     public void toggleAntiMobs(Player player) {
+        if (isDisabledWorld(player.getWorld().getName())) {
+            player.sendMessage(languageManager.getString("command.disabled_world"));
+            return;
+        }
         UUID uuid = player.getUniqueId();
         boolean newState = !isAntiMobsEnabled(uuid);
         
@@ -156,6 +160,18 @@ public class AntiMobs extends JavaPlugin {
         } else {
             player.sendMessage(message);
         }
+    }
+
+    public boolean isDisabledWorld(String worldName) {
+        if (worldName == null) return false;
+        List<String> worlds = getDisabledWorlds();
+        if (worlds == null) return false;
+        for (String disabled : worlds) {
+            if (disabled.equalsIgnoreCase(worldName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public Map<UUID, Boolean> getPlayerStates() { return playerStates; }

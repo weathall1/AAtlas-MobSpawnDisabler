@@ -22,10 +22,11 @@ public class SQLiteStorage extends Storage {
             connection = DriverManager.getConnection("jdbc:sqlite:" + plugin.getDataFolder() + "/data.db");
             String createTable = "CREATE TABLE IF NOT EXISTS player_states (uuid TEXT PRIMARY KEY, enabled INTEGER NOT NULL);";
             try (PreparedStatement stmt = connection.prepareStatement(createTable)) {
-                stmt.execute();
+                stmt.executeUpdate();
             }
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to initialize SQLite: " + e.getMessage());
+            throw new RuntimeException("Failed to initialize SQLite", e);
         }
     }
 
@@ -38,6 +39,7 @@ public class SQLiteStorage extends Storage {
             stmt.executeUpdate();
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to save player state to SQLite: " + e.getMessage());
+            throw new RuntimeException("Failed to save player state to SQLite", e);
         }
     }
 
@@ -46,12 +48,14 @@ public class SQLiteStorage extends Storage {
         String sql = "SELECT enabled FROM player_states WHERE uuid = ?;";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, uuid.toString());
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("enabled") == 1;
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("enabled") == 1;
+                }
             }
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to load player state from SQLite: " + e.getMessage());
+            throw new RuntimeException("Failed to load player state from SQLite", e);
         }
         return false; // Default to false if not found
     }

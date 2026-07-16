@@ -5,6 +5,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -39,17 +40,15 @@ public class LanguageManager {
         }
 
         // Load internal default as fallback
-        InputStream defaultStream = plugin.getResource(fileName);
-        if (defaultStream != null) {
-            defaultConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(defaultStream, StandardCharsets.UTF_8));
+        try (InputStream defaultStream = plugin.getResource(fileName)) {
+            if (defaultStream != null) {
+                defaultConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(defaultStream, StandardCharsets.UTF_8));
+            }
         }
 
-        // Load file from disk with UTF-8
-        langConfig = YamlConfiguration.loadConfiguration(langFile);
-        
         // Ensure we handle encoding issues by reloading from file with explicit UTF-8 if needed
         // (YamlConfiguration.loadConfiguration(File) uses default charset, which is bad on Windows)
-        try (java.io.FileInputStream fileStream = new java.io.FileInputStream(langFile)) {
+        try (FileInputStream fileStream = new FileInputStream(langFile)) {
             langConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(fileStream, StandardCharsets.UTF_8));
         } catch (java.io.FileNotFoundException e) {
             plugin.getLogger().severe("Could not find language file: " + fileName);
