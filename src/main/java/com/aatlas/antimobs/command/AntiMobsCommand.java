@@ -66,6 +66,10 @@ public class AntiMobsCommand implements CommandExecutor, TabCompleter {
         Player player = (Player) sender;
 
         if (args.length == 0) {
+            if (plugin.isDisabledWorld(player.getWorld().getName())) {
+                player.sendMessage(languageManager.getString("command.disabled_world"));
+                return true;
+            }
             if (!player.hasPermission("antimobs.use")) {
                 sender.sendMessage(languageManager.getString("command.no_permission"));
                 return true;
@@ -77,6 +81,10 @@ public class AntiMobsCommand implements CommandExecutor, TabCompleter {
         String sub = args[0].toLowerCase();
         switch (sub) {
             case "menu":
+                if (plugin.isDisabledWorld(player.getWorld().getName())) {
+                    player.sendMessage(languageManager.getString("command.disabled_world"));
+                    return true;
+                }
                 if (!player.hasPermission("antimobs.use")) {
                     player.sendMessage(languageManager.getString("command.no_permission"));
                     return true;

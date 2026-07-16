@@ -4,6 +4,7 @@ command:
   player_only: "&cThis command can only be used by players."
   usage: "&cUsage: /antimobs [menu|admin|reload] (or just /am for quick toggle)"
   reload_success: "&aConfiguration reloaded successfully."
+  disabled_world: "&cThis feature is disabled in this world."
 toggle.on: "&aMob spawning near you is now DISABLED."
 toggle.off: "&cMob spawning near you is now ENABLED."
 gui:
