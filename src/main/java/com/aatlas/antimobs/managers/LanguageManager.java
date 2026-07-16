@@ -49,8 +49,8 @@ public class LanguageManager {
         
         // Ensure we handle encoding issues by reloading from file with explicit UTF-8 if needed
         // (YamlConfiguration.loadConfiguration(File) uses default charset, which is bad on Windows)
-        try {
-            langConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(new java.io.FileInputStream(langFile), StandardCharsets.UTF_8));
+        try (java.io.FileInputStream fileStream = new java.io.FileInputStream(langFile)) {
+            langConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(fileStream, StandardCharsets.UTF_8));
         } catch (java.io.FileNotFoundException e) {
             plugin.getLogger().severe("Could not find language file: " + fileName);
         }
