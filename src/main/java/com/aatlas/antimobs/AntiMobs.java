@@ -91,6 +91,18 @@ public class AntiMobs extends JavaPlugin {
         reloadConfig();
         configManager.loadConfig();
         languageManager.loadLanguage(configManager.getLanguage());
+
+        storage.shutdown();
+        String storageType = configManager.getStorageType();
+        if ("sqlite".equalsIgnoreCase(storageType)) {
+            storage = new SQLiteStorage(this);
+        } else if ("mysql".equalsIgnoreCase(storageType)) {
+            storage = new MySQLStorage(this);
+        } else {
+            storage = new YamlStorage(this);
+        }
+        storage.init();
+
         reloadBlockedMobs();
     }
 
