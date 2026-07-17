@@ -30,7 +30,7 @@ public class YamlStorage extends Storage {
     }
 
     @Override
-    public void save(UUID uuid, boolean enabled) {
+    public synchronized void save(UUID uuid, boolean enabled) {
         dataConfig.set(uuid.toString() + ".enabled", enabled);
         try {
             dataConfig.save(dataFile);
@@ -40,7 +40,7 @@ public class YamlStorage extends Storage {
     }
 
     @Override
-    public boolean load(UUID uuid) {
+    public synchronized boolean load(UUID uuid) {
         return dataConfig.getBoolean(uuid.toString() + ".enabled", false);
     }
 }
