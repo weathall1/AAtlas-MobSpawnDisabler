@@ -1,6 +1,7 @@
 package com.aatlas.antimobs.listeners;
 
 import com.aatlas.antimobs.AntiMobs;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -36,11 +37,14 @@ public class SpawnListener implements Listener {
 
         if (plugin.getBlockedEntityTypes() == null || !plugin.getBlockedEntityTypes().contains(event.getEntityType())) return;
 
-        if (plugin.isDisabledWorld(event.getLocation().getWorld().getName())) return;
+        final World world = event.getLocation().getWorld();
+        if (world == null) return;
+
+        if (plugin.isDisabledWorld(world.getName())) return;
 
         double radiusSquared = plugin.getConfigManager().getRadiusSquared();
 
-        for (Player player : event.getLocation().getWorld().getPlayers()) {
+        for (Player player : world.getPlayers()) {
             if (player.getLocation().distanceSquared(event.getLocation()) <= radiusSquared) {
                 if (plugin.isAntiMobsEnabled(player.getUniqueId())) {
                     event.setCancelled(true);

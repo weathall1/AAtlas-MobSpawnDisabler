@@ -17,7 +17,7 @@ public class SQLiteStorage extends Storage {
     }
 
     @Override
-    public void init() {
+    public synchronized void init() {
         try {
             connection = DriverManager.getConnection("jdbc:sqlite:" + plugin.getDataFolder() + "/data.db");
             String createTable = "CREATE TABLE IF NOT EXISTS player_states (uuid TEXT PRIMARY KEY, enabled INTEGER NOT NULL);";
@@ -31,7 +31,7 @@ public class SQLiteStorage extends Storage {
     }
 
     @Override
-    public void save(UUID uuid, boolean enabled) {
+    public synchronized void save(UUID uuid, boolean enabled) {
         String sql = "INSERT OR REPLACE INTO player_states (uuid, enabled) VALUES (?, ?);";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, uuid.toString());
@@ -44,7 +44,7 @@ public class SQLiteStorage extends Storage {
     }
 
     @Override
-    public boolean load(UUID uuid) {
+    public synchronized boolean load(UUID uuid) {
         String sql = "SELECT enabled FROM player_states WHERE uuid = ?;";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, uuid.toString());
@@ -61,7 +61,7 @@ public class SQLiteStorage extends Storage {
     }
 
     @Override
-    public void shutdown() {
+    public synchronized void shutdown() {
         if (connection != null) {
             try {
                 connection.close();
