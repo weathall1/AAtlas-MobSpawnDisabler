@@ -101,6 +101,13 @@ blocked-mobs:
 storage-type: "sqlite"
 
 # MySQL connection details (Only used if storage-type is "mysql")
+# For security, use environment variables for MySQL credentials:
+#   - env.mysql.host
+#   - env.mysql.port
+#   - env.mysql.database
+#   - env.mysql.username
+#   - env.mysql.password
+# Config.yml credentials are kept only for backward compatibility.
 mysql:
   host: "localhost"
   port: 3306

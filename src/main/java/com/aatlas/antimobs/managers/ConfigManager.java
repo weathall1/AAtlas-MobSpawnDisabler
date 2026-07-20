@@ -62,14 +62,39 @@ public class ConfigManager {
 
         ConfigurationSection mysqlSection = config.getConfigurationSection("mysql");
         if (mysqlSection != null) {
-            mysqlHost = mysqlSection.getString("host", "localhost");
-            mysqlPort = mysqlSection.getInt("port", 3306);
-            mysqlDatabase = mysqlSection.getString("database", "minecraft");
-            mysqlUsername = mysqlSection.getString("username", "root");
-            mysqlPassword = mysqlSection.getString("password", "");
+            mysqlHost = envOrDefault("env.mysql.host", mysqlSection.getString("host", "localhost"));
+            mysqlPort = intEnvOrDefault("env.mysql.port", mysqlSection.getInt("port", 3306));
+            mysqlDatabase = envOrDefault("env.mysql.database", mysqlSection.getString("database", "minecraft"));
+            mysqlUsername = envOrDefault("env.mysql.username", mysqlSection.getString("username", "root"));
+            mysqlPassword = envOrDefault("env.mysql.password", mysqlSection.getString("password", ""));
             mysqlTablePrefix = mysqlSection.getString("table_prefix", "antimobs_");
             mysqlUseSSL = mysqlSection.getBoolean("use_ssl", false);
         }
+    }
+
+    private static String envValue(String key) {
+        String value = System.getProperty(key);
+        if (value != null && !value.isEmpty()) return value;
+        value = System.getenv(key);
+        if (value != null && !value.isEmpty()) return value;
+        return System.getenv(key.replace('.', '_').toUpperCase());
+    }
+
+    private static String envOrDefault(String key, String fallback) {
+        String value = envValue(key);
+        return value != null ? value : fallback;
+    }
+
+    private static int intEnvOrDefault(String key, int fallback) {
+        String value = envValue(key);
+        if (value != null) {
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                // fall through to return fallback
+            }
+        }
+        return fallback;
     }
 
     public String getLanguage() { return language; }
